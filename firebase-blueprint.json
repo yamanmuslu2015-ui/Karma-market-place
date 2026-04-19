@@ -1,0 +1,117 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "App user profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "nickname": { "type": "string" },
+        "phoneNumber": { "type": "string" },
+        "avatarUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "nickname", "phoneNumber"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "A marketplace item for sale",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "price": { "type": "string", "description": "Price as string, can be 'Free' or 'Negotiable'" },
+        "imageUrl": { "type": "string" },
+        "sellerId": { "type": "string" },
+        "sellerNickname": { "type": "string" },
+        "sellerAvatar": { "type": "string" },
+        "sellerPhone": { "type": "string" },
+        "country": { "type": "string" },
+        "city": { "type": "string" },
+        "likesCount": { "type": "integer", "default": 0 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "sellerId", "imageUrl", "country", "city"]
+    },
+    "CartItem": {
+      "title": "Cart Item",
+      "description": "An item added to a user's cart",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string" },
+        "addedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "User review for another user",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorNickname": { "type": "string" },
+        "authorAvatar": { "type": "string" },
+        "rating": { "type": "number", "minimum": 1, "maximum": 5 },
+        "comment": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "rating", "comment"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "A chat between two users",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "participantIds": { "type": "array", "items": { "type": "string" } },
+        "participantNames": { "type": "object" },
+        "participantAvatars": { "type": "object" },
+        "lastMessage": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["participantIds"]
+    },
+    "ChatMessage": {
+      "title": "Chat Message",
+      "description": "A single message in a conversation",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string" },
+        "text": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderId", "text"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Public and private user profiles"
+    },
+    "/products/{productId}": {
+      "schema": "Product",
+      "description": "Global feed of products"
+    },
+    "/products/{productId}/reviews/{reviewId}": {
+      "schema": "Review",
+      "description": "Reviews left for a specific product"
+    },
+    "/users/{userId}/cart/{cartId}": {
+      "schema": "CartItem",
+      "description": "User specific cart items"
+    },
+    "/users/{userId}/reviews/{reviewId}": {
+      "schema": "Review",
+      "description": "Reviews left for a user"
+    },
+    "/conversations/{conversationId}": {
+      "schema": "Conversation",
+      "description": "Direct message threads"
+    },
+    "/conversations/{conversationId}/messages/{messageId}": {
+      "schema": "ChatMessage",
+      "description": "Messages within a thread"
+    }
+  }
+}

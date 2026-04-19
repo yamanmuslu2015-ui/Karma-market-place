@@ -1,0 +1,6 @@
+{
+  "name": "Karma",
+  "description": "A community-focused online marketplace where users can browse, search, and sell items easily. Includes profile views, item posting, and an advanced AI Assistant powered by Gemini for finding treasures and navigating the shop.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
